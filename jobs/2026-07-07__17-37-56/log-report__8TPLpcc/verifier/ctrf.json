@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783426088.251933,
+            "stop": 1783426088.2786753
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_success_criterion_1_report_exists",
+                "status": "passed",
+                "duration": 0.0004579239998747653,
+                "start": 1783426088.2633278,
+                "stop": 1783426088.2647338,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_success_criterion_2_schema_and_types",
+                "status": "passed",
+                "duration": 0.0005949299999201685,
+                "start": 1783426088.2649398,
+                "stop": 1783426088.2663968,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_success_criterion_3_values_match_log",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0007635379997736891,
+                "start": 1783426088.2666123,
+                "stop": 1783426088.2777736,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_success_criterion_3_values_match_log():\n        \"\"\"Success criterion 3: values are correct for `/app/access.log`.\"\"\"\n>       assert load_report() == expected_summary(), \"report.json does not match /app/access.log\"\nE       AssertionError: report.json does not match /app/access.log\nE       assert {'top_path': ...que_ips': 999} == {'top_path': ...nique_ips': 3}\nE         \nE         Differing items:\nE         {'unique_ips': 999} != {'unique_ips': 3}\nE         {'top_path': '/wrong'} != {'top_path': '/index.html'}\nE         {'total_requests': 999} != {'total_requests': 6}\nE         Use -v to get more diff\n\n/tests/test_outputs.py:64: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+____________________ test_success_criterion_1_report_exists ____________________
+
+    def test_success_criterion_1_report_exists():
+        """Success criterion 1: `/app/report.json` exists."""
+>       assert REPORT_PATH.exists(), "no /app/report.json found"
+E       AssertionError: no /app/report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:48: AssertionError
+__________________ test_success_criterion_2_schema_and_types ___________________
+
+    def test_success_criterion_2_schema_and_types():
+        """Success criterion 2: JSON is valid and has exactly the required keys."""
+>       report = load_report()
+                 ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report() -> dict:
+>       assert REPORT_PATH.exists(), "no /app/report.json found"
+E       AssertionError: no /app/report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:13: AssertionError
+__________________ test_success_criterion_3_values_match_log ___________________
+
+    def test_success_criterion_3_values_match_log():
+        """Success criterion 3: values are correct for `/app/access.log`."""
+>       assert load_report() == expected_summary(), "report.json does not match /app/access.log"
+               ^^^^^^^^^^^^^
+
+/tests/test_outputs.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report() -> dict:
+>       assert REPORT_PATH.exists(), "no /app/report.json found"
+E       AssertionError: no /app/report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:13: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_success_criterion_1_report_exists - Ass...
+FAILED ../tests/test_outputs.py::test_success_criterion_2_schema_and_types - ...
+FAILED ../tests/test_outputs.py::test_success_criterion_3_values_match_log - ...
+============================== 3 failed in 0.04s ===============================

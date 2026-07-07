@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 3 items
+
+../tests/test_outputs.py ..F                                             [100%]
+
+=================================== FAILURES ===================================
+__________________ test_success_criterion_3_values_match_log ___________________
+
+    def test_success_criterion_3_values_match_log():
+        """Success criterion 3: values are correct for `/app/access.log`."""
+>       assert load_report() == expected_summary(), "report.json does not match /app/access.log"
+E       AssertionError: report.json does not match /app/access.log
+E       assert {'top_path': ...que_ips': 999} == {'top_path': ...nique_ips': 3}
+E         
+E         Differing items:
+E         {'unique_ips': 999} != {'unique_ips': 3}
+E         {'top_path': '/wrong'} != {'top_path': '/index.html'}
+E         {'total_requests': 999} != {'total_requests': 6}
+E         Use -v to get more diff
+
+/tests/test_outputs.py:64: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_success_criterion_1_report_exists
+PASSED ../tests/test_outputs.py::test_success_criterion_2_schema_and_types
+FAILED ../tests/test_outputs.py::test_success_criterion_3_values_match_log - ...
+========================= 1 failed, 2 passed in 0.03s ==========================
